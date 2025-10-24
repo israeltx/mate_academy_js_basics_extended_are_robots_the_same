@@ -1,23 +1,17 @@
 const compareRobots = (robot1, robot2) => {
-  const robot1_length = Object.keys(robot1).length
-  const robot2_length = Object.keys(robot2).length
+  const robot1_filtered = Object.keys(robot1).filter(key => key !== 'serialNo')
+  const robot2_filtered = Object.keys(robot2).filter(key => key !== 'serialNo')
 
-  if (robot1_length === 1 && robot2_length === 1) { return true }
+  if (robot1_filtered.length !== robot2_filtered.length) { return false }
 
-  if (robot1_length > robot2_length || robot1_length < robot2_length) { return false }   
-
-  for (const key1 in robot1) {
-    if (key1 === 'serialNo') {
-      continue
-    }
-    for (const key2 in robot2) {
-      if (key2 === 'serialNo') {
-        continue
-      } else if (robot1[key1] !== robot2[key2] || key1 !== key2) {
-        return false
-      }
+  for (const key of robot1_filtered) {
+    if (!robot2_filtered.includes(key)) {
+      return false
+    } else if (robot1[key] !== robot2[key]) {
+      return false
     }
   }
+
   return true
 };
 
@@ -34,6 +28,3 @@ console.log(compareRobots(paul, charlie));  // false
 console.log(compareRobots(mike, charlie));  // false
 console.log(compareRobots(max, charlie));   // false
 console.log(compareRobots(mike, charlie)); // false
-// compareRobots(mike, charlie); // false
-
-// console.log(Object.keys(steve).length);
